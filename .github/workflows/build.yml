@@ -649,18 +649,19 @@ jobs:
         with:
           name: artcraft-all-apks
           path: all-apks/*.apk
-
+      
+      
       - name: Create Release on Tag Push (v* tags)
-        if: startsWith(github.ref, 'refs/tags/v') && steps.check_apks.outputs.has_apks == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG_NAME: ${{ github.ref_name }}
-        run: |
-          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release upload "$TAG_NAME" all-apks/*.apk --clobber
-          else
-            gh release create "$TAG_NAME" all-apks/*.apk --title "$TAG_NAME" --generate-notes
-          fi
+      if: steps.check_apks.outputs.has_apks == 'true'
+      env:
+      GH_TOKEN: ${{ github.token }}
+      TAG_NAME: "armeabi-v7a-latest"
+    run: |
+      if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+        gh release upload "$TAG_NAME" all-apks/*.apk --clobber
+      else
+        gh release create "$TAG_NAME" all-apks/*.apk --title "ArtCraft 32-bit (armeabi-v7a)" --notes "Kumpulan APK ArtCraft 32-bit untuk perangkat armv7."
+      fi
 
       - name: Create Release on Tag Push (android-v* tags)
         if: startsWith(github.ref, 'refs/tags/android-v')
