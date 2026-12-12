@@ -287,7 +287,7 @@ jobs:
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: stable
-          targets: aarch64-linux-android
+          targets: armv7-linux-androideabi
 
       # zizmor: ignore[cache-poisoning] lookup-only cache probe in a push/dispatch-only workflow (no pull_request trigger); keyed by lockfile hash
       - name: Cache Cargo registry & Git dependencies
@@ -326,7 +326,7 @@ jobs:
               echo "NDK_HOME=$LATEST_NDK" >> $GITHUB_ENV
             fi
           fi
-          echo "BINDGEN_EXTRA_CLANG_ARGS=--target=aarch64-linux-android28" >> $GITHUB_ENV
+          echo "BINDGEN_EXTRA_CLANG_ARGS=--target=armv7a-linux-androideabi28" >> $GITHUB_ENV
           echo "ARTCRAFT_BUILD_TOOLS_VERSION=35.0.0" >> $GITHUB_ENV
 
       - name: Build ${{ matrix.app }} APK
