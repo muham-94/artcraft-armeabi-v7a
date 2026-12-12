@@ -293,8 +293,8 @@ init_toolchain() {
     echo "Platform: android-$TARGET_SDK"
     echo "Build Tools: $BUILD_TOOLS"
     echo "NDK: $NDK"
-    if command -v rustup >/dev/null 2>&1 && ! rustup target list --installed | grep -qx 'aarch64-linux-android'; then
-        fail "Rust target is missing. Install it once with: rustup target add aarch64-linux-android"
+    if command -v rustup >/dev/null 2>&1 && ! rustup target list --installed | grep -qx 'armv7-linux-androideabi'; then
+        fail "Rust target is missing. Install it once with: rustup target add armv7-linux-androideabi"
     fi
     
     # Compilation profile optimizations: fast builds, low memory consumption on 2-vCPU / 4GB RAM machines,
@@ -309,5 +309,5 @@ init_toolchain() {
     export GIT_LFS_SKIP_SMUDGE=1
     git config --global core.quotePath false 2>/dev/null || true
     # Ensure bindgen and clang use versioned target triples on NDK 27+ / 30+.
-    export BINDGEN_EXTRA_CLANG_ARGS="--target=aarch64-linux-android28 ${BINDGEN_EXTRA_CLANG_ARGS:-}"
+    export BINDGEN_EXTRA_CLANG_ARGS="--target=armv7a-linux-androideabi28 ${BINDGEN_EXTRA_CLANG_ARGS:-}"
 }
