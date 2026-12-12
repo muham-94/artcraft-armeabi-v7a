@@ -295,6 +295,9 @@ bash "$ROOT/lib/fullscreen_toggle.sh" --wire-launcher "$ROOT/$SRC" "$APP" "$ANDR
 bash "$ROOT/lib/font_import.sh" "$ROOT/$SRC" "$APP" "$TITLE"
 # Default export locations: the shared Pictures/Movies/Documents folders.
 bash "$ROOT/lib/export_paths.sh" "$ANDROID_DIR"
+if [[ "$APP" == "deckcraft" && -f "$ANDROID_DIR/src/lib.rs" ]]; then
+    sed -i 's/deck_data_dir/app_data_dir/g' "$ANDROID_DIR/src/lib.rs"
+fi
 
 # 6. Vendor dependencies and apply workspace patches
 vendor_dependencies
